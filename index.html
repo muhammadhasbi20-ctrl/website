@@ -269,6 +269,24 @@
           <div id="tentang" class="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Diisi dinamis oleh JS -->
           </div>
+
+          <!-- QUICK LINKS / SEMATKAN LINK BAR DI HALAMAN UTAMA -->
+          <div id="quick-links-wrapper" class="mt-8 pt-6 border-t border-slate-200/70">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-navy-800 text-gold-400 flex items-center justify-center shadow-sm">
+                  <i data-lucide="link-2" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h2 id="quick-links-section-title" class="text-sm font-extrabold text-navy-800 leading-none">Tautan Penting &amp; Layanan Cepat</h2>
+                  <p id="quick-links-section-subtitle" class="text-[11px] text-slate-500 mt-1">Akses langsung ke portal layanan, formulir, dan informasi resmi sekolah</p>
+                </div>
+              </div>
+            </div>
+            <div id="quick-links-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
         </div>
       </section>
 
@@ -589,7 +607,7 @@
           <p class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 admin-only-nav">Edit Konten Website Publik</p>
           <button onclick="switchAdminTab('hero')" id="tab-btn-hero" class="admin-tab-btn admin-only-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 hover:text-white text-xs font-medium text-left">
             <i data-lucide="home" class="w-4 h-4"></i>
-            <span>Beranda &amp; 4 Pilar Unggul</span>
+            <span>Beranda, Pilar &amp; Link</span>
           </button>
           <button onclick="switchAdminTab('fasilitas')" id="tab-btn-fasilitas" class="admin-tab-btn admin-only-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 hover:text-white text-xs font-medium text-left">
             <i data-lucide="building" class="w-4 h-4"></i>
@@ -901,6 +919,78 @@
               </button>
             </div>
           </form>
+
+          <!-- 3. KELOLA SEMATKAN LINK DI HALAMAN UTAMA -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-navy-800">3. Sematkan Link di Halaman Utama (Tautan Cepat)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Tambahkan atau kelola tautan eksternal/internal yang disematkan langsung di halaman depan.</p>
+              </div>
+              <button type="button" id="btn-cancel-edit-link" onclick="resetQuickLinkForm()" class="hidden text-xs font-semibold text-rose-600 hover:underline self-start sm:self-auto">Batal Edit</button>
+            </div>
+
+            <!-- Pengaturan Judul Blok Sematkan Link -->
+            <form onsubmit="handleSaveQuickLinksHeader(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Blok Tautan</label>
+                <input type="text" id="edit-quicklinks-title" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Subjudul Blok Tautan</label>
+                <input type="text" id="edit-quicklinks-subtitle" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white" />
+              </div>
+              <div class="md:col-span-2 flex justify-end">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 text-white text-xs font-semibold">Simpan Judul Blok Link</button>
+              </div>
+            </form>
+
+            <!-- Form Tambah / Edit Link -->
+            <form onsubmit="handleSaveQuickLinkItem(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <input type="hidden" id="link-edit-index" value="-1" />
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Judul / Label Link</label>
+                <input type="text" id="link-item-title" required placeholder="Contoh: Formulir PPDB Online" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">URL Tujuan Link</label>
+                <input type="text" id="link-item-url" required placeholder="https://... atau #program" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Singkat</label>
+                <input type="text" id="link-item-desc" required placeholder="Contoh: Daftar peserta didik baru" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ikon &amp; Tab Buka</label>
+                <div class="flex gap-2">
+                  <select id="link-item-icon" class="flex-1 px-2.5 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+                    <option value="external-link">Link Eksternal</option>
+                    <option value="file-text">Formulir / Dokumen</option>
+                    <option value="graduation-cap">Akademik / E-Learning</option>
+                    <option value="calendar">Kalender / Jadwal</option>
+                    <option value="phone-call">WhatsApp / Kontak</option>
+                    <option value="download">Unduhan / Brosur</option>
+                    <option value="globe">Portal Web</option>
+                  </select>
+                  <select id="link-item-target" class="w-24 px-2 py-2 rounded-xl border border-slate-200 text-xs bg-white" title="Target Tab">
+                    <option value="_blank">Tab Baru</option>
+                    <option value="_self">Tab Sama</option>
+                  </select>
+                </div>
+              </div>
+              <div class="md:col-span-4 flex justify-end">
+                <button type="submit" id="btn-submit-link" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-gold-400"></i>
+                  <span>Sematkan Link</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Daftar Link yang Disematkan -->
+            <div id="admin-quicklinks-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+              <!-- Diisi JS -->
+            </div>
+          </div>
         </div>
 
         <!-- TAB 6: KELOLA FASILITAS UNGGULAN -->
@@ -1290,7 +1380,7 @@
     // KONFIGURASI APLIKASI (BLOGGER + GOOGLE APPS SCRIPT WEBAPP)
     // =========================================================================
     const IS_PREVIEW = false; // Ubah menjadi false saat deploy ke Blogger & terhubung ke GAS
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyXPLFD0qr0yOqJGTIYttKZNNz-myDgVFXhCmLlk4nIP3Wvxhp267qO7CyK7uzqCHiWpQ/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzDJy_beWZFmE0K8A8RKUh-I8523V9hb1AanUbVnXFeyDW-9F6gJ4Dbm1P9dlzkCxID/exec";
 
     // Daftarkan Service Worker PWA menggunakan Blob
     if ('serviceWorker' in navigator) {
@@ -1337,6 +1427,8 @@
       heroImg: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85",
       heroCardTitle: "SEKOLAH BERPRESTASI",
       heroCardSubtitle: "Terakreditasi A (Unggul)",
+      quickLinksTitle: "Tautan Penting & Layanan Cepat",
+      quickLinksSubtitle: "Akses langsung ke portal layanan, formulir, dan informasi resmi sekolah",
       fasilitasTitle: "Fasilitas Modern untuk Mendukung Potensi Siswa",
       fasilitasDesc: "Lingkungan belajar yang aman, nyaman, dan modern untuk mendukung kegiatan belajar mengajar yang efektif serta pengembangan minat dan bakat siswa.",
       fasilitasBannerImg: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85",
@@ -1362,11 +1454,19 @@
       { judul: "Karakter & Akhlak Terpuji", deskripsi: "Pembinaan budi pekerti & kepemimpinan", ikon: "heart-handshake" }
     ];
 
+    const defaultQuickLinks = [
+      { id: "LNK-01", judul: "Formulir PPDB Online", deskripsi: "Pendaftaran peserta didik baru", url: "#kontak", ikon: "file-text", target: "_self" },
+      { id: "LNK-02", judul: "Portal E-Learning", deskripsi: "Akses materi & tugas siswa", url: "#program", ikon: "graduation-cap", target: "_self" },
+      { id: "LNK-03", judul: "Kalender Akademik", deskripsi: "Jadwal kegiatan tahun ajaran", url: "#berita", ikon: "calendar", target: "_self" },
+      { id: "LNK-04", judul: "Layanan Informasi", deskripsi: "Hubungi admin & tata usaha", url: "#kontak", ikon: "phone-call", target: "_self" }
+    ];
+
     // STATE APLIKASI
     let appState = {
       currentUser: null,
       settings: { ...defaultSettings },
       pillars: [...defaultPillars],
+      quickLinks: [...defaultQuickLinks],
       fasilitas: IS_PREVIEW ? [
         {
           id: "FAS-01",
@@ -1637,6 +1737,10 @@
           appState.pillars = payload.pillars;
         }
 
+        if (Array.isArray(payload.quickLinks)) {
+          appState.quickLinks = payload.quickLinks;
+        }
+
         if (Array.isArray(payload.fasilitas)) {
           appState.fasilitas = payload.fasilitas;
         }
@@ -1703,6 +1807,40 @@
           </div>
         </div>
       `).join("");
+
+      // Render Sematkan Link di Halaman Utama
+      const qlWrapper = document.getElementById("quick-links-wrapper");
+      const qlTitleEl = document.getElementById("quick-links-section-title");
+      const qlSubEl = document.getElementById("quick-links-section-subtitle");
+      const qlGrid = document.getElementById("quick-links-grid");
+      if (qlTitleEl) qlTitleEl.textContent = s.quickLinksTitle || defaultSettings.quickLinksTitle;
+      if (qlSubEl) qlSubEl.textContent = s.quickLinksSubtitle || defaultSettings.quickLinksSubtitle;
+
+      if (qlWrapper && qlGrid) {
+        if (!appState.quickLinks || appState.quickLinks.length === 0) {
+          qlWrapper.classList.add("hidden");
+        } else {
+          qlWrapper.classList.remove("hidden");
+          qlGrid.innerHTML = appState.quickLinks.map(link => {
+            const safeUrl = sanitizeUrl(link.url);
+            const targetAttr = link.target === "_blank" ? 'target="_blank" rel="noopener noreferrer"' : '';
+            return `
+              <a href="${escapeHTML(safeUrl)}" ${targetAttr} class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-navy-800/40 hover:bg-navy-50/40 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-navy-50 group-hover:bg-navy-800 text-navy-800 group-hover:text-gold-400 flex items-center justify-center shrink-0 transition-colors">
+                    <i data-lucide="${escapeHTML(link.ikon || 'external-link')}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-xs font-extrabold text-navy-800 truncate group-hover:text-navy-950">${escapeHTML(link.judul)}</h3>
+                    <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHTML(link.deskripsi || safeUrl)}</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-navy-800 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            `;
+          }).join("");
+        }
+      }
 
       // Update Header Fasilitas & Program
       document.getElementById("fasilitas-section-title").textContent = s.fasilitasTitle;
@@ -2066,11 +2204,21 @@
       if (IS_PREVIEW) return;
       await callGAS("saveSettings", {
         settings: appState.settings,
-        pillars: appState.pillars
+        pillars: appState.pillars,
+        quickLinks: appState.quickLinks
       });
     }
 
-    // --- ADMIN: EDIT BERANDA & PILAR ---
+    function sanitizeUrl(rawUrl) {
+      const val = String(rawUrl || "").trim();
+      if (!val) return "#";
+      if (val.startsWith("#") || val.startsWith("/") || val.startsWith("http://") || val.startsWith("https://") || val.startsWith("mailto:") || val.startsWith("tel:")) {
+        return val;
+      }
+      return "https://" + val;
+    }
+
+    // --- ADMIN: EDIT BERANDA, PILAR & SEMATKAN LINK ---
     function renderAdminHeroForm() {
       document.getElementById("edit-hero-badge").value = appState.settings.heroBadge;
       document.getElementById("edit-hero-img").value = appState.settings.heroImg;
@@ -2093,6 +2241,131 @@
           </div>
         </div>
       `).join("");
+
+      renderAdminQuickLinks();
+    }
+
+    function renderAdminQuickLinks() {
+      const titleInput = document.getElementById("edit-quicklinks-title");
+      const subInput = document.getElementById("edit-quicklinks-subtitle");
+      if (titleInput) titleInput.value = appState.settings.quickLinksTitle || defaultSettings.quickLinksTitle;
+      if (subInput) subInput.value = appState.settings.quickLinksSubtitle || defaultSettings.quickLinksSubtitle;
+
+      const listEl = document.getElementById("admin-quicklinks-list");
+      if (!listEl) return;
+
+      if (!appState.quickLinks || appState.quickLinks.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada link yang disematkan di halaman utama.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.quickLinks.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-8 h-8 rounded-lg bg-navy-800 text-gold-400 flex items-center justify-center">
+                <i data-lucide="${escapeHTML(item.ikon || 'external-link')}" class="w-4 h-4"></i>
+              </div>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${item.target === '_blank' ? 'Tab Baru' : 'Tab Sama'}</span>
+            </div>
+            <h4 class="text-xs font-bold text-navy-800 truncate">${escapeHTML(item.judul)}</h4>
+            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeHTML(item.deskripsi)}</p>
+            <p class="text-[10px] font-mono text-navy-700 truncate mt-1.5 bg-white px-2 py-1 rounded border border-slate-200">${escapeHTML(item.url)}</p>
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200">
+            <button type="button" onclick="editQuickLinkItem(${idx})" class="text-[11px] font-semibold text-navy-800 hover:underline">Edit</button>
+            <button type="button" onclick="deleteQuickLinkItem(${idx})" class="text-[11px] font-semibold text-rose-600 hover:underline">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleSaveQuickLinksHeader(e) {
+      e.preventDefault();
+      appState.settings.quickLinksTitle = document.getElementById("edit-quicklinks-title").value.trim();
+      appState.settings.quickLinksSubtitle = document.getElementById("edit-quicklinks-subtitle").value.trim();
+      try {
+        await saveConfigToGAS();
+        renderAllPublicSections();
+        showToast("Judul blok Sematkan Link diperbarui!", "success");
+      } catch (err) {
+        showToast("Gagal menyimpan: " + err.message, "error");
+      }
+    }
+
+    function editQuickLinkItem(idx) {
+      const item = appState.quickLinks[idx];
+      if (!item) return;
+      document.getElementById("link-edit-index").value = idx;
+      document.getElementById("link-item-title").value = item.judul;
+      document.getElementById("link-item-url").value = item.url;
+      document.getElementById("link-item-desc").value = item.deskripsi || "";
+      document.getElementById("link-item-icon").value = item.ikon || "external-link";
+      document.getElementById("link-item-target").value = item.target || "_blank";
+      document.getElementById("btn-submit-link").innerHTML = `<i data-lucide="save" class="w-3.5 h-3.5 text-gold-400"></i><span>Update Link</span>`;
+      document.getElementById("btn-cancel-edit-link").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetQuickLinkForm() {
+      document.getElementById("link-edit-index").value = "-1";
+      document.getElementById("link-item-title").value = "";
+      document.getElementById("link-item-url").value = "";
+      document.getElementById("link-item-desc").value = "";
+      document.getElementById("link-item-icon").value = "external-link";
+      document.getElementById("link-item-target").value = "_blank";
+      document.getElementById("btn-submit-link").innerHTML = `<i data-lucide="plus-circle" class="w-3.5 h-3.5 text-gold-400"></i><span>Sematkan Link</span>`;
+      document.getElementById("btn-cancel-edit-link").classList.add("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleSaveQuickLinkItem(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("link-edit-index").value, 10);
+      const judul = document.getElementById("link-item-title").value.trim();
+      const url = sanitizeUrl(document.getElementById("link-item-url").value);
+      const deskripsi = document.getElementById("link-item-desc").value.trim();
+      const ikon = document.getElementById("link-item-icon").value;
+      const target = document.getElementById("link-item-target").value;
+
+      if (!appState.quickLinks) appState.quickLinks = [];
+
+      if (idx >= 0) {
+        const existing = appState.quickLinks[idx];
+        appState.quickLinks[idx] = { ...existing, judul, url, deskripsi, ikon, target };
+      } else {
+        appState.quickLinks.push({
+          id: "LNK-" + Date.now(),
+          judul,
+          url,
+          deskripsi,
+          ikon,
+          target
+        });
+      }
+
+      try {
+        await saveConfigToGAS();
+        resetQuickLinkForm();
+        renderAdminQuickLinks();
+        renderAllPublicSections();
+        showToast(idx >= 0 ? "Tautan berhasil diperbarui!" : "Link baru berhasil disematkan ke halaman utama!", "success");
+      } catch (err) {
+        showToast("Gagal menyimpan link: " + err.message, "error");
+      }
+    }
+
+    async function deleteQuickLinkItem(idx) {
+      appState.quickLinks.splice(idx, 1);
+      try {
+        await saveConfigToGAS();
+        renderAdminQuickLinks();
+        renderAllPublicSections();
+        showToast("Tautan dihapus dari halaman utama.", "info");
+      } catch (err) {
+        showToast("Gagal menghapus link: " + err.message, "error");
+      }
     }
 
     async function handleSaveHero(e) {
@@ -2561,6 +2834,7 @@
         exportedAt: new Date().toISOString(),
         settings: appState.settings,
         pillars: appState.pillars,
+        quickLinks: appState.quickLinks,
         fasilitas: appState.fasilitas,
         program: appState.program,
         berita: appState.berita
@@ -2584,6 +2858,7 @@
           const parsed = JSON.parse(e.target.result);
           if (parsed.settings) appState.settings = { ...defaultSettings, ...parsed.settings };
           if (Array.isArray(parsed.pillars)) appState.pillars = parsed.pillars;
+          if (Array.isArray(parsed.quickLinks)) appState.quickLinks = parsed.quickLinks;
           if (Array.isArray(parsed.fasilitas)) appState.fasilitas = parsed.fasilitas;
           if (Array.isArray(parsed.program)) appState.program = parsed.program;
           if (Array.isArray(parsed.berita)) appState.berita = parsed.berita;
